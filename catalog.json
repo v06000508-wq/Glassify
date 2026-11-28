@@ -93,6 +93,24 @@
       "sha256": "905259e6f50a7185c994725cca6d1efad0f3ca54a2f97162d79e2100299f0a0d",
       "commit": "505a7cd6508c0b135851d1499532e32e52c11c43",
       "blob_sha": "4647726c421120f0930638d235f239d1cb42fffe"
+    },
+    {
+      "id": "kyant_liquid_buttons",
+      "name": "Kyant Liquid Buttons",
+      "description": "Liquid Glass для профиля, подарков, диалогов и кнопок.",
+      "version": "1.0",
+      "api": 5,
+      "min_glassify": "0.6.0",
+      "min_exteragram": "13.2.2",
+      "detail_layout": "sections",
+      "file": "https://raw.githubusercontent.com/v06000508-wq/Glassify/main/extensions/kyant_liquid_buttons/1.0/extension.py",
+      "sha256": "358bb2a8ebe2ab3bf8faf596da70603447aad2895819ec338f82034e4f7cc142",
+      "commit": "602e79b4db825d7f3cccf64836acc168645c3230",
+      "blob_sha": "273cdaf7f1b9995f57e558e47d542b8b7005b456",
+      "avatar": {
+        "file": "https://raw.githubusercontent.com/v06000508-wq/Glassify/main/extensions/kyant_liquid_buttons/1.0/avatar.webp",
+        "sha256": "0964d372a173e2664e026ddec84446bd53e6a01c6b3964ad53f3e3ddf3a417c5"
+      }
     }
   ]
 }
