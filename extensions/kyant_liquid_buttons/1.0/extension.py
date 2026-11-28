@@ -2,7 +2,7 @@
 # The original native payload is pinned by size and SHA-256 and verified by Glassify.
 GLASSIFY_EXTENSION = {
     "id": "kyant_liquid_buttons",
-    "name": "Kyant Liquid Buttons",
+    "name": "Liquid Core",
     "description": "Liquid Glass для профиля, подарков, диалогов и кнопок.",
     "version": "1.0",
     "api": 5,
