@@ -1,8 +1,8 @@
 {
   "nav": {
     "logo": "Back to homepage",
-    "title": "exteraGram",
-    "description": "experimental third-party Telegram client based on official sources.",
+    "title": "Glassify",
+    "description": "a plugin for exteraGram with Liquid Glass effects and an extension catalog.",
     "team": "Team",
     "features": "Features",
     "download": "Download",
@@ -15,8 +15,8 @@
     }
   },
   "home": {
-    "title": "exteraGram",
-    "description": "Experimental third-party Telegram client based on official sources.",
+    "title": "Glassify",
+    "description": "A plugin for exteraGram that enhances native Liquid Glass with glass panels, flexible customization, and a catalog of optional extensions.",
     "phone": {
       "phone": "Phone with exteraGram settings open",
       "emojis": "Panel with default and custom emojis",
@@ -96,8 +96,8 @@
     }
   },
   "meta": {
-    "fullTitle": "exteraGram – custom Telegram client",
-    "title": "exteraGram",
-    "description": "Next generation Telegram client for Android, made by exteraSquad."
+    "fullTitle": "Glassify — Liquid Glass for exteraGram",
+    "title": "Glassify",
+    "description": "A plugin for exteraGram that enhances native Liquid Glass with glass panels, flexible customization, and a catalog of optional extensions."
   }
 }

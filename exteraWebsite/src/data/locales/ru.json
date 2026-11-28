@@ -1,8 +1,8 @@
 {
   "nav": {
     "logo": "Перейти на главную",
-    "title": "exteraGram",
-    "description": "экспериментальный неофициальный клиент Telegram, основанный на исходном коде оригинала.",
+    "title": "Glassify",
+    "description": "плагин для exteraGram с эффектами Liquid Glass и каталогом расширений.",
     "team": "Команда",
     "features": "Функции",
     "download": "Скачать",
@@ -15,8 +15,8 @@
     }
   },
   "home": {
-    "title": "exteraGram",
-    "description": "Экспериментальный неофициальный клиент Telegram, основанный на исходном коде оригинала.",
+    "title": "Glassify",
+    "description": "Плагин для exteraGram, который расширяет нативное оформление Liquid Glass: стеклянные панели, гибкие настройки и каталог дополнительных расширений.",
     "phone": {
       "phone": "Телефон с открытыми настройками exteraGram",
       "emojis": "Панель с встроенными и собственными смайликами",
@@ -96,8 +96,8 @@
     }
   },
   "meta": {
-    "fullTitle": "exteraGram – кастомный Telegram клиент",
-    "title": "exteraGram",
-    "description": "Telegram клиент для Android, созданный командой exteraSquad."
+    "fullTitle": "Glassify — Liquid Glass для exteraGram",
+    "title": "Glassify",
+    "description": "Плагин для exteraGram, который расширяет нативное оформление Liquid Glass: стеклянные панели, гибкие настройки и каталог дополнительных расширений."
   }
 }
