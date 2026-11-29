@@ -184,9 +184,9 @@ export default function Home() {
             </div>
 
             <Anchor id="team" />
-            <section className="w-full flex flex-col items-center gap-8 md:gap-12 mb-16 md:mb-32 px-4 sm:px-6 lg:px-8">
+            <section className="w-full flex justify-center items-center flex-col gap-16 mb-32">
                 <h2 className="font-display font-bold text-5xl lg:text-7xl text-center">{t("team.title")}</h2>
-                <div className="flex flex-wrap justify-center items-stretch gap-6 w-full max-w-6xl">
+                <div className="flex flex-wrap justify-center items-stretch gap-8 w-full px-5 md:px-8">
                     {
                         team.map(({img, roles, ...member}) => (
                             <TeamMember
