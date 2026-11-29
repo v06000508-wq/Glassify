@@ -42,7 +42,7 @@ export default function Header() {
                 <HeaderLink href="/legal/privacy" mobile>
                     {t('privacy')}
                 </HeaderLink>
-                <HeaderLink href="https://github.com/exteraSquad" mobile>
+                <HeaderLink href="https://github.com/v06000508-wq/Glassify/tree/main/GlassifyWeb" mobile>
                     {t('source')}
                 </HeaderLink>
             </HeaderMenu>

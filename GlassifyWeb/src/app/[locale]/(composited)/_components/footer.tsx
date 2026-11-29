@@ -31,7 +31,7 @@ export default function Footer() {
                 </div>
                 <div className="flex flex-col gap-8 lg:gap-4 items-center lg:items-start w-full max-w-xs">
                     <FooterLink
-                        href="https://github.com/exteraSquad"
+                        href="https://github.com/v06000508-wq/Glassify/tree/main/GlassifyWeb"
                     >
                         {t('source')}
                     </FooterLink>
