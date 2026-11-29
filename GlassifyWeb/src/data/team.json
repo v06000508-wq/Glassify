@@ -14,5 +14,13 @@
       "tester"
     ],
     "img": "/images/team/em-arbyz.jpg"
+  },
+  {
+    "href": "https://t.me/nufxa",
+    "name": "nufxa",
+    "roles": [
+      "iosProfileCreator"
+    ],
+    "img": "/images/team/nufxa.jpg"
   }
 ]
