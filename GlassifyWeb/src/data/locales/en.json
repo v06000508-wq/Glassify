@@ -27,12 +27,12 @@
     },
     "features": {
       "title": "Features",
-      "description": "Take a look at the list of features that make our client special!",
-      "settings": "Lots of\n settings",
-      "music": "Reworked\n player",
-      "customization": "Interface\n customization",
-      "more": "Discover\n more features",
-      "button": "Press me!"
+      "description": "Explore Glassify and customize the interface your way.",
+      "settings": "Liquid Glass",
+      "music": "Settings",
+      "customization": "Extensions",
+      "more": "Learn more",
+      "button": "Discover more"
     },
     "more": {
       "title": "And much much more",
