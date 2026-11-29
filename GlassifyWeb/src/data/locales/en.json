@@ -36,31 +36,31 @@
     },
     "more": {
       "title": "And much much more",
-      "description": "We are working hard to improve our client.",
+      "description": "We are constantly improving Glassify and its extensions.",
       "theme": {
-        "title": "Dynamic Theme",
-        "description": "Experience exteraGram with the best Material You theme among all Telegram clients, made possible by the amazing work our designers made.",
-        "note": "*for Android 12 and higher",
+        "title": "Liquid Glass",
+        "description": "A fresh look at a familiar interface. Adjust glass intensity and enjoy the transparency, blur, and depth of native effects.",
+        "note": "*for exteraGram",
         "alt": "Demonstration of monet themes"
       },
       "ui": {
-        "title": "Modern Interface",
-        "description": "Use large variety of settings provided by exteraGram to customise your app's look and feel.",
+        "title": "iOS-style Interface",
+        "description": "Transform your familiar exteraGram experience with a glass chat header, a redesigned input bar, and iOS-style profiles.",
         "alt": "Demonstration of wide variety of UI customization settings"
       },
       "design": {
-        "title": "Marvelous Design",
-        "description": "Enjoy a fresh modern look using Telegram's design system, Google's Material 3 and custom icons.",
+        "title": "Flexible Customization",
+        "description": "Control transparency, blur intensity, and glass effects to create an interface that feels right for you.",
         "alt": "Demonstration of app design improvements"
       },
       "speed": {
-        "title": "Download Speed Boost",
-        "description": "Improve media download and upload speeds using our experimental speed boost feature.",
+        "title": "More with Extensions",
+        "description": "Explore the Glassify extension catalog. Install new modules, experiment with appearance, and expand what your interface can do.",
         "alt": "Demonstration of settings that allow you to boost download and upload speed"
       },
       "camera": {
-        "title": "The Best Camera",
-        "description": "Use our imporved and configurable camera to take amazing shots right from the app.",
+        "title": "Native Design",
+        "description": "Glassify complements the existing exteraGram interface, unlocking the possibilities of native Liquid Glass.",
         "alt": "Demonstration of improved camera screen"
       },
       "download": "Download"
