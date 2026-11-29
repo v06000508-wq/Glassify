@@ -78,7 +78,8 @@
         "web": "Веб-разработчик",
         "python": "Python-разработчик",
         "themer": "Дизайнер тем",
-        "moe": "Разработчик MoegramX"
+        "moe": "Разработчик MoegramX",
+        "tester": "Тестировщик"
       }
     },
     "download": {
