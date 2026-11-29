@@ -2,7 +2,6 @@ import {useTranslations} from "next-intl";
 import Link from "@/app/[locale]/_components/link";
 import IconCanvas from "@/app/[locale]/_components/icon-canvas";
 import Image from "next/image";
-import DragSlider from "@/app/[locale]/_components/drag-slider";
 import DownloadButton from "@/app/[locale]/(composited)/(home)/_components/download-button";
 import TeamMember from "@/app/[locale]/(composited)/(home)/_components/team-member";
 import FeaturesOverview from "@/app/[locale]/(composited)/(home)/_components/features-overview";
@@ -185,13 +184,13 @@ export default function Home() {
             </div>
 
             <Anchor id="team" />
-            <section className="w-full flex justify-center items-center flex-col gap-16 mb-32">
+            <section className="w-full flex flex-col items-center gap-8 md:gap-12 mb-16 md:mb-32 px-4 sm:px-6 lg:px-8">
                 <h2 className="font-display font-bold text-5xl lg:text-7xl text-center">{t("team.title")}</h2>
-                <DragSlider>
+                <div className="flex flex-wrap justify-center items-stretch gap-6 w-full max-w-6xl">
                     {
-                        team.map(({img, roles, ...member}, i) => (
+                        team.map(({img, roles, ...member}) => (
                             <TeamMember
-                                key={i}
+                                key={member.href}
                                 buttonText={t("team.contact")}
                                 img={localisePath(img)}
                                 role={roles.map(role => t(`team.roles.${role}`)).join(', ')}
@@ -199,7 +198,7 @@ export default function Home() {
                             />
                         ))
                     }
-                </DragSlider>
+                </div>
             </section>
 
             <Anchor id="download" className="md:-top-48" />
