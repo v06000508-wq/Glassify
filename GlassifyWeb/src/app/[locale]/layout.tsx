@@ -76,8 +76,9 @@ export async function generateMetadata(): Promise<Metadata> {
         colorScheme: "light",
         themeColor: "#9333EA",
         icons: {
-            icon: '/favicon.ico',
-            shortcut: '/favicon.ico',
+            icon: '/images/glassify-logo.webp',
+            shortcut: '/images/glassify-logo.webp',
+            apple: '/images/glassify-logo.webp',
         },
         openGraph: {
             type: "website",

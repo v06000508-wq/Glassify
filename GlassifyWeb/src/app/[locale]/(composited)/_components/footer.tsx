@@ -1,5 +1,4 @@
 import Image from "next/image";
-import logo from "@/app/[locale]/_assets/logos/logo.png";
 import SplashText from "@/app/[locale]/(composited)/_components/splash-text";
 import FooterLink from "@/app/[locale]/(composited)/_components/footer-link";
 import Link from "@/app/[locale]/_components/link";
@@ -14,7 +13,7 @@ export default function Footer() {
         <footer className="flex flex-col gap-16 mt-16 px-8 md:px-16 bg-white pt-4 pb-16">
             <div className="flex flex-col lg:flex-row w-full justify-between items-center gap-8">
                 <div className="flex flex-col gap-4 items-center lg:items-start mb-12 md:mb-0">
-                    <Image src={logo} alt={t("logo")} width={64} />
+                    <Image src="/images/glassify-logo.webp" alt="Glassify" width={64} height={64} className="rounded-full object-cover" />
                     <h3 className="font-display font-bold text-4xl md:text-5xl cursor-help w-full max-w-xs text-center lg:text-left">
                         <SplashText splashes={[
                             t("title"),
