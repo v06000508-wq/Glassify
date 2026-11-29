@@ -1,5 +1,5 @@
 {
-  "phone": "/images/phone/{locale}/phone.png",
+  "phone": "/images/phone/common/glassify-screen.webp",
   "elements": [
     {
       "id": "emojis",

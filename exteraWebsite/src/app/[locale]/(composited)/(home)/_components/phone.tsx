@@ -84,7 +84,12 @@ export default function Phone({data, phone: {src, alt}}: PhoneProps) {
                     />
                 )}
             </div>
-            <Image className="mx-auto" src={src} alt={alt} width={288} height={616} />
+            <div className="relative mx-auto w-[288px] max-w-full rounded-[38px] bg-[#1c1c1e] p-[9px] shadow-[0_18px_40px_-20px_rgba(0,0,0,0.35)]">
+                <div className="relative overflow-hidden rounded-[29px] bg-[#efeff1]">
+                    <Image className="block h-auto w-full" src={src} alt={alt} width={288} height={607} priority />
+                    <div aria-hidden="true" className="absolute bottom-1 left-1/2 h-[3px] w-[68px] -translate-x-1/2 rounded-full bg-black/35" />
+                </div>
+            </div>
         </div>
     )
 }
