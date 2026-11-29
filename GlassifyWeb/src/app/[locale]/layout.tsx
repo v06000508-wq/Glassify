@@ -74,7 +74,7 @@ export async function generateMetadata(): Promise<Metadata> {
         description: t('description'),
         generator: "Next.js",
         colorScheme: "light",
-        themeColor: "#F54142",
+        themeColor: "#9333EA",
         icons: {
             icon: '/favicon.ico',
             shortcut: '/favicon.ico',

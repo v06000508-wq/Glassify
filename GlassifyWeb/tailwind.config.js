@@ -32,11 +32,11 @@ module.exports = {
         extend: {
             colors: {
                 primary: {
-                    50: "#FFF6F7",
-                    100: "#FBEEEC",
-                    200: "#FAC4C6",
-                    400: "#F76768",
-                    500: "#F54142",
+                    50: "#FAF5FF",
+                    100: "#F3E8FF",
+                    200: "#E9D5FF",
+                    400: "#A855F7",
+                    500: "#9333EA",
                 }
             },
             borderRadius: {
