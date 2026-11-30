@@ -18,7 +18,7 @@ export default function Header() {
         >
             <div className="flex items-center gap-4">
                 <LocaleToggle currentLocale={currentLocale}/>
-                <ThemeToggle label={t("darkTheme")} />
+                <ThemeToggle label={t("darkTheme")} cursorText={t("themeCursor")} />
             </div>
             <HeaderMenu>
                 <HeaderLink

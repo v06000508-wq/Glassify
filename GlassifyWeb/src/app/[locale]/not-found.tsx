@@ -13,7 +13,7 @@ export default function ErrorNotFound() {
     return (
         <>
             <div className="absolute right-8 top-4 z-10">
-                <ThemeToggle label={nav("darkTheme")} />
+                <ThemeToggle label={nav("darkTheme")} cursorText={nav("themeCursor")} />
             </div>
             <IconCanvas probability={0.02} paths={checkedIcons} color="#F54142" />
             <div className="flex flex-col items-center justify-center h-screen w-full gap-8 text-center">

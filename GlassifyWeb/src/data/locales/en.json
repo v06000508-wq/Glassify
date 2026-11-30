@@ -1,5 +1,6 @@
 {
   "nav": {
+    "themeCursor": "Theme",
     "darkTheme": "Dark theme",
     "logo": "Back to homepage",
     "title": "Glassify",

@@ -3,7 +3,7 @@
 import {useEffect, useState} from "react";
 import {themeMediaQuery, themeStorageKey} from "@/app/[locale]/_assets/theme";
 
-export default function ThemeToggle({label}: {label: string}) {
+export default function ThemeToggle({label, cursorText}: {label: string; cursorText: string}) {
     const [dark, setDark] = useState<boolean | null>(null);
 
     useEffect(() => {
@@ -41,13 +41,11 @@ export default function ThemeToggle({label}: {label: string}) {
             aria-label={label}
             aria-pressed={dark ?? false}
             disabled={dark === null}
-            title={label}
+            data-cursor-text={cursorText}
             onClick={toggleTheme}
-            className="relative inline-grid h-11 w-11 shrink-0 place-items-center rounded-lg transition-colors
-            hover:text-primary-500 dark:hover:text-primary-300 focus-visible:text-primary-500 dark:focus-visible:text-primary-300
-            focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2
-            after:absolute after:bottom-1 after:h-1 after:w-5 after:scale-x-0 after:rounded-full after:bg-current
-            motion-safe:after:transition-transform hover:after:scale-x-100"
+            className="inline-grid h-11 w-11 shrink-0 place-items-center rounded-lg transition-colors
+            focus-visible:text-primary-500 dark:focus-visible:text-primary-300
+            focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2"
         >
             <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"
                 strokeLinecap="round" strokeLinejoin="round" className="h-6 w-6 dark:hidden">

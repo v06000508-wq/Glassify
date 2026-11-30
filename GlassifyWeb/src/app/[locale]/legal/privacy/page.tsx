@@ -22,7 +22,7 @@ export default async function PrivacyPolicy() {
                 <Image src={logo} alt="Glassify" />
                 <ShieldUser iconStyle="Bold" color="inherit" size={64} />
                 <Database iconStyle="Bold" color="inherit" size={64} />
-                <ThemeToggle label={t("darkTheme")} />
+                <ThemeToggle label={t("darkTheme")} cursorText={t("themeCursor")} />
             </aside>
             <div
                 className="prose prose-neutral dark:prose-invert prose-headings:font-bold prose-headings:font-display prose-headings:text-black dark:prose-headings:text-white
