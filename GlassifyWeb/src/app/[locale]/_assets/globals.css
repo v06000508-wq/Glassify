@@ -12,3 +12,21 @@ html {
 html.dark {
     color-scheme: dark;
 }
+
+.dark .home-hero::before {
+    content: "";
+    position: absolute;
+    inset: -12rem 0 auto;
+    z-index: -1;
+    height: clamp(36rem, 66vw, 57rem);
+    pointer-events: none;
+    background: url("/images/aurora.webp") 24% top / cover no-repeat;
+    mask-image: linear-gradient(to bottom, transparent, black 12%, black 55%, transparent);
+}
+
+@media (min-width: 768px) {
+    .dark .home-hero::before {
+        top: -18rem;
+        background-position: center top;
+    }
+}
