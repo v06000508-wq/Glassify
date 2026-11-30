@@ -18,7 +18,7 @@ export default function LocaleToggle({currentLocale}: {currentLocale: string}) {
                                 href={path || "/"}
                                 locale={locale}
                                 className={"uppercase" +
-                                    (locale === currentLocale ? " underline decoration-4 underline-offset-8 text-primary-500"
+                                    (locale === currentLocale ? " underline decoration-4 underline-offset-8 text-primary-500 dark:text-primary-300"
                                         : ""
                                     )}
                                 data-cursor-text={locale.toUpperCase()}
@@ -26,7 +26,7 @@ export default function LocaleToggle({currentLocale}: {currentLocale: string}) {
                                 {locale}
                             </Link>
                             {i < localeConfig.locales.length - 1 &&
-                                <div className="bg-neutral-300 rounded h-8 w-1"/>
+                                <div className="bg-neutral-300 dark:bg-night-line rounded h-8 w-1"/>
                             }
                         </Fragment>
                     )

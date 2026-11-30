@@ -5,6 +5,7 @@ import Button from "@/app/[locale]/_components/button";
 import Marquee from "@/app/[locale]/_components/marquee";
 import HeaderLink from "@/app/[locale]/(composited)/_components/header-link";
 import HeaderMenu from "@/app/[locale]/(composited)/_components/header-menu";
+import ThemeToggle from "@/app/[locale]/_components/theme-toggle";
 
 export default function Header() {
     const currentLocale = useLocale();
@@ -13,9 +14,12 @@ export default function Header() {
     return (
         <header
             className="flex justify-between items-center mb-16 font-display font-bold text-2xl sticky top-0 py-4 md:py-8
-            bg-white px-8 md:px-16 z-40"
+            bg-white dark:bg-night-base px-8 md:px-16 z-40"
         >
-            <LocaleToggle currentLocale={currentLocale}/>
+            <div className="flex items-center gap-4">
+                <LocaleToggle currentLocale={currentLocale}/>
+                <ThemeToggle label={t("darkTheme")} />
+            </div>
             <HeaderMenu>
                 <HeaderLink
                     href="/#team"

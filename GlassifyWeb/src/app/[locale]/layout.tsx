@@ -7,6 +7,7 @@ import {getLocale, getTranslations} from "next-intl/server";
 import {localeConfig} from "@/i18n";
 import {Metadata} from "next";
 import Cursor from "@/app/[locale]/_components/cursor";
+import {initializeTheme} from "@/app/[locale]/_assets/theme";
 
 const calSans = localFont({
     src: '_assets/fonts/CalSans-SemiBold.woff2',
@@ -45,9 +46,11 @@ export default function RootLayout(
 
     // noinspection HtmlRequiredTitleElement
     return (
-        <html lang={locale} className="scroll-smooth selection:bg-primary-100 selection:text-primary-500">
-        <head/>
-        <body className={`${onest.variable} ${calSans.variable} font-sans overscroll-none`} style={{
+        <html lang={locale} suppressHydrationWarning className="scroll-smooth selection:bg-primary-100 selection:text-primary-500">
+        <head>
+            <script dangerouslySetInnerHTML={{__html: initializeTheme}} />
+        </head>
+        <body className={`${onest.variable} ${calSans.variable} font-sans overscroll-none bg-white dark:bg-night-base dark:text-neutral-100`} style={{
             '--font-sans': 'var(--font-onest)',
             '--font-display': locale == 'ru' ? 'var(--font-onest)' : 'var(--font-cal-sans)',
         } as any}>
@@ -73,7 +76,6 @@ export async function generateMetadata(): Promise<Metadata> {
         },
         description: t('description'),
         generator: "Next.js",
-        colorScheme: "light",
         themeColor: "#9333EA",
         icons: {
             icon: '/images/glassify-logo.webp',

@@ -1,5 +1,6 @@
 {
   "nav": {
+    "darkTheme": "Dark theme",
     "logo": "Back to homepage",
     "title": "Glassify",
     "description": "a plugin for exteraGram with Liquid Glass effects and an extension catalog.",

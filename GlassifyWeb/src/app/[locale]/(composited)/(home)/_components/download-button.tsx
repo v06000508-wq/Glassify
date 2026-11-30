@@ -12,9 +12,9 @@ export type DownloadButtonProps = {
 export default function DownloadButton({disabled, href, icon, name, eyebrow}: DownloadButtonProps) {
     return (
         <Link
-            className={`rounded-3xl border-2 border-neutral-200 ${disabled ? 'pointer-events-none text-neutral-300' : 'text-neutral-800'} 
-                flex flex-row px-8 py-5 hover:text-primary-500 transition-colors items-center gap-8 w-full max-w-md lg:max-w-xs 
-                bg-white hover:border-primary-500 duration-300 ease-in-out`}
+            className={`rounded-3xl border-2 border-neutral-200 dark:border-night-line ${disabled ? 'pointer-events-none text-neutral-300 dark:text-neutral-500' : 'text-neutral-800 dark:text-neutral-200'}
+                flex flex-row px-8 py-5 hover:text-primary-500 dark:hover:text-primary-300 transition-colors items-center gap-8 w-full max-w-md lg:max-w-xs
+                bg-white dark:bg-night-surface hover:border-primary-500 dark:hover:border-primary-400 duration-300 ease-in-out`}
             href={href || "#"}
         >
             {icon}

@@ -31,8 +31,8 @@ export default function Home() {
             <IconCanvas probability={0.02} paths={checkedIcons} color="#9333EA" height={2000}/>
 
             <section className="w-full flex justify-center items-center flex-col gap-4 mt-48 md:mt-72 mb-16 px-4" id="top">
-                <h1 className="text-primary-500 font-bold font-display text-5xl md:text-6xl lg:text-7xl">{t("title")}</h1>
-                <p className="text-xl md:text-2xl text-neutral-800 w-full md:w-[30rem] text-center">{t("description")}</p>
+                <h1 className="text-primary-500 dark:text-primary-300 font-bold font-display text-5xl md:text-6xl lg:text-7xl">{t("title")}</h1>
+                <p className="text-xl md:text-2xl text-neutral-800 dark:text-neutral-300 w-full md:w-[30rem] text-center">{t("description")}</p>
                 <Link
                     href="/#download"
                     className="md:hidden"
@@ -57,7 +57,7 @@ export default function Home() {
             </section>
             <Anchor id="features" className="top-12 lg:-top-48" />
             <section
-                className="bg-black text-white justify-between flex lg:px-24 lg:py-36 lg:gap-4 mb-16 flex-col w-full-no-offset
+                className="bg-black dark:bg-night-surface text-white justify-between flex lg:px-24 lg:py-36 lg:gap-4 mb-16 flex-col w-full-no-offset
                 lg:flex-row rounded-4xl lg:rounded-6xl lg:h-[28rem] mt-64 sm:p-12 sm:pt-16 gap-12 p-4 pt-12 mx-offset md:o-16"
             >
                 <div className="flex flex-col gap-4 justify-center">
@@ -91,17 +91,17 @@ export default function Home() {
                                         href="/#more"
                                         role="button"
                                         className="w-32 h-32 aspect-square hover:bg-primary-500 flex-col hover:text-primary-50
-                                        rounded-full bg-white text-primary-500 flex justify-center items-center transition-colors
+                                        rounded-full bg-white dark:bg-night-base text-primary-500 dark:text-primary-300 dark:hover:bg-primary-500 dark:hover:text-white dark:active:bg-primary-500 dark:active:text-white flex justify-center items-center transition-colors
                                         active:bg-primary-400 active:text-primary-50 duration-300 ease-in-out"
                                     >
                                         <SquareArrowDown size={60} iconStyle="Bold" />
                                     </Link>
-                                    <p className="text-neutral-500 text-xl font-medium">{t("features.button")}</p>
+                                    <p className="text-neutral-500 dark:text-neutral-300 text-xl font-medium">{t("features.button")}</p>
                                 </div>
                             )
                         },
                     ]}
-                    className="lg:w-[32rem] h-fit md:h-[36rem] lg:-translate-y-96 rounded-3xl bg-primary-100 text-black"
+                    className="lg:w-[32rem] h-fit md:h-[36rem] lg:-translate-y-96 rounded-3xl bg-primary-100 dark:bg-night-tint text-black dark:text-neutral-100"
                     leftOffset={24}
                 />
             </section>
@@ -109,7 +109,7 @@ export default function Home() {
             <Anchor id="more" />
             <section
                 className="flex justify-center items-center flex-col gap-24 mb-16 border-2 py-12 px-4 md:px-12 lg:p-20
-                border-neutral-100 rounded-4xl md:rounded-6xl bg-white md:o-16 o-4 mx-offset w-full-no-offset"
+                border-neutral-100 dark:border-night-line rounded-4xl md:rounded-6xl bg-white dark:bg-night-surface md:o-16 o-4 mx-offset w-full-no-offset"
             >
                 {moreFeatures.map(({img, id, note, icon}, i) => {
                     const Icon: ComponentType<IconProps> = icon.startsWith('@') && icons.hasOwnProperty(icon.slice(1)) ?
@@ -139,14 +139,14 @@ export default function Home() {
                                     </div>
                                 )}
                                 {note &&
-                                    <p className="text-neutral-400 text-lg">
+                                    <p className="text-neutral-400 dark:text-neutral-400 text-lg">
                                         {t("more." + id + ".note")}
                                     </p>
                                 }
                                 <h3 className="font-bold font-display text-4xl lg:text-5xl xl:text-6xl 2xl:text-7xl">
                                     {t("more." + id + ".title")}
                                 </h3>
-                                <p className="text-neutral-800 text-lg md:text-xl xl:text-2xl mt-4 md:mt-6">
+                                <p className="text-neutral-800 dark:text-neutral-300 text-lg md:text-xl xl:text-2xl mt-4 md:mt-6">
                                     {t("more." + id + ".description")}
                                 </p>
                             </figcaption>
@@ -157,7 +157,7 @@ export default function Home() {
                     <h3 className="font-bold font-display text-4xl lg:text-7xl text-center">
                         {t("more.title")}
                     </h3>
-                    <p className="text-lg md:text-xl xl:text-2xl text-neutral-800 w-full max-w-lg text-center">
+                    <p className="text-lg md:text-xl xl:text-2xl text-neutral-800 dark:text-neutral-300 w-full max-w-lg text-center">
                         {t("more.description")}
                     </p>
                     <Link
@@ -174,11 +174,11 @@ export default function Home() {
                 className="overflow-hidden w-full my-8 md:my-16 flex flex-col justify-center h-96 sm:h-[32rem] md:h-[48rem]
                 word-spacing-6 text-6xl sm:text-8xl md:text-9xl font-bold font-display"
             >
-                <Marquee rotation={8} className="text-neutral-300" scrollBoost={0.25}>
+                <Marquee rotation={8} className="text-neutral-300 dark:text-night-line" scrollBoost={0.25}>
                     {splashes.join(" ")}
                 </Marquee>
                 <div className="h-4 md:h-12" />
-                <Marquee rotation={8} baseVelocity={-1} className="text-white text-outline-neutral-300" scrollBoost={0.25}>
+                <Marquee rotation={8} baseVelocity={-1} className="text-white text-outline-neutral-300 dark:text-night-base dark:text-outline-night-line" scrollBoost={0.25}>
                     {splashes.join(" ")}
                 </Marquee>
             </div>

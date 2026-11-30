@@ -21,6 +21,7 @@ const generateColorMap = (colors, callback, prefix = '') => {
 
 /** @type {import('tailwindcss').Config} */
 module.exports = {
+    darkMode: "class",
     content: [
         "./src/**/*.{js,ts,jsx,tsx}",
     ],
@@ -35,8 +36,15 @@ module.exports = {
                     50: "#FAF5FF",
                     100: "#F3E8FF",
                     200: "#E9D5FF",
+                    300: "#D8B4FE",
                     400: "#A855F7",
                     500: "#9333EA",
+                },
+                night: {
+                    base: "#141019",
+                    surface: "#201827",
+                    tint: "#302044",
+                    line: "#453653",
                 }
             },
             borderRadius: {
