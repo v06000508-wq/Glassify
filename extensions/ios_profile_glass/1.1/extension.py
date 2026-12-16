@@ -11,7 +11,7 @@ GLASSIFY_EXTENSION = {'id': 'ios_profile_glass',
  'author_url': 'https://t.me/nufxa',
  'version': '1.1',
  'api': 5,
- 'min_glassify': '0.7.0-beta.8.post1',
+ 'min_glassify': '0.6.0.post1',
  'min_exteragram': '13.2.2'}
 
 ENGINE_VERSION = "7.15.3"
