@@ -572,9 +572,11 @@ class _ButtonStatus:
         view = self.api.ui_class("android.widget.TextView")(context)
         view.setTextSize(15.0)
         view.setTextColor(self.api.ui_theme_color("text", provider))
-        view.setLineSpacing(float(self.api.dp(4)), 1.0)
-        lines = ["Liquid Core " + GLASSIFY_EXTENSION["version"], "За этот запуск расширения", "",
-                 "Оформлено кнопок в окнах — " + str(self.counts.get("glass", 0)),
+        view.setText("За этот запуск расширения\n\n" + self.summary())
+        return view
+
+    def summary(self):
+        lines = ["Оформлено кнопок в окнах — " + str(self.counts.get("glass", 0)),
                  "С нативным стеклом — " + str(self.counts.get("face", 0)), "",
                  "Касания / запуски анимации"]
         for key, title in (("dialog", "В окнах"), ("search", "Поиск"),
@@ -585,8 +587,7 @@ class _ButtonStatus:
             lines += ["", "Ошибки"]
             for name, reason in self.warnings.items():
                 lines.append(name + " — " + reason)
-        view.setText("\n".join(lines))
-        return view
+        return "\n".join(lines)
 
 
 def _hit(host, event, view, rect, origin):
@@ -723,18 +724,22 @@ class _DialogStyle:
         self.windows = {}
         self.press = None
         self.active = True
-        self.enabled = api.get_setting("glass_dialogs", True) is not False
+        stored = api.get_setting(_DIALOGS_SETTING, _DIALOGS_ON)
+        self.enabled = stored is not False and stored != _DIALOGS_OFF
         self.restore_native = None
 
     def change(self, key, value):
-        if key != "glass_dialogs" or not self.active or self.enabled == value:
+        if key != _DIALOGS_SETTING or not self.active:
             return
-        if not value:
+        enabled = value is not False and value != _DIALOGS_OFF
+        if self.enabled == enabled:
+            return
+        if not enabled:
             # The DEX restores only dialog panels here. Other native surfaces
             # and their springs keep running, including the rest of the chat.
             self.restore_native.invoke(None)
             self.clear()
-        self.enabled = value
+        self.enabled = enabled
 
     def reconcile(self, dialog):
         if not self.enabled or not dialog.isShowing():
@@ -3631,41 +3636,52 @@ def _sync_strength(api, strength=None):
             _qr_island.refresh()
 
 
-def _register_pages(api, dialogs):
-    api.register_ui("Оформление", {
-        "type": "card", "gap": 4, "children": [
-            {"type": "switch", "key": "glass_dialogs", "text": "Стеклянные окна", "default": True},
-            {"type": "text", "size": 14, "text":
-             "Отключите, чтобы вернуть стандартный вид диалоговых окон и их кнопок. "
-             "Кнопки чатов и каналов сохранят эффект Liquid Glass."},
-        ],
-    }, dialogs.change, "appearance")
+_DIALOGS_SETTING = "glass_dialogs"
+_DIALOGS_ON = "v1"
+_DIALOGS_OFF = "v0"
 
-    def note(title, text):
-        return {"type": "card", "gap": 6, "children": [
-            {"type": "title", "text": title, "size": 17},
-            {"type": "text", "text": text},
-        ]}
+_RELEASE_NOTES = (
+    "Стеклянные окна можно включать и выключать в штатном разделе «Оформление».",
+    "Текст и фон кнопок диалоговых окон двигаются вместе. Исправлено исчезновение надписи «Отмена».",
+    "Кнопки поиска, обсуждений, сообщений, ответа и пересылки используют растягивание Liquid Core.",
+    "Кнопки мини-приложений подстраиваются под цвет шапки. У вкладок QR-кода стеклянный фон.",
+    "Стекло кнопок профиля учитывает затемнение фото. В списке тем форума убран лишний круг за стрелкой «Назад».",
+)
 
-    api.register_ui("Что нового", {
-        "type": "column", "gap": 12, "children": [
-            {"type": "title", "text": "Liquid Core 1.1", "size": 22},
-            note("Диалоговые окна",
-                 "Текст и стекло кнопки теперь двигаются вместе. Исправлено исчезновение надписи «Отмена». "
-                 "В разделе «Оформление» можно отключить стекло для окон."),
-            note("Чаты и каналы",
-                 "Поиск, «Обсудить» и сообщения канала реагируют на движение пальца. "
-                 "Растягивание работает и при смене фона. Добавлена анимация кнопок ответа и пересылки."),
-            note("Шапки и профиль",
-                 "Стекло кнопок профиля учитывает затемнение поверх фотографии. "
-                 "В списке тем форума убран лишний круг за стрелкой «Назад»."),
-            note("Мини-приложения и QR-коды",
-                 "Кнопки в шапке мини-приложения подстраиваются под цвет фона. "
-                 "Панель вкладок на экране QR-кода получила стеклянный фон и анимацию нажатия."),
-            note("Диагностика кнопок",
-                 "Теперь можно проверить, сколько касаний получили кнопки и сколько раз запустилась анимация."),
-        ],
-    }, page_id="changes")
+
+def _register_settings(api, dialogs):
+    # Convert the booleans saved by 1.1 and 1.1.1 to the values used by the
+    # same built-in choice rows as iOS Profile V2.
+    stored = api.get_setting(_DIALOGS_SETTING, _DIALOGS_ON)
+    if isinstance(stored, bool):
+        api.set_setting(_DIALOGS_SETTING, _DIALOGS_ON if stored else _DIALOGS_OFF)
+    api.register_settings_sections([
+        {
+            "id": "appearance",
+            "title": "Оформление",
+            "icon": "msg_customize",
+            "items": [
+                {
+                    "type": "choice",
+                    "key": _DIALOGS_SETTING,
+                    "text": "Стеклянные окна",
+                    "icon": "msg_customize",
+                    "default": _DIALOGS_ON,
+                    "options": [
+                        {"value": _DIALOGS_ON, "text": "Включено"},
+                        {"value": _DIALOGS_OFF, "text": "Выключено"},
+                    ],
+                },
+                {"type": "divider", "text": "Настройка меняет оформление диалоговых окон."},
+            ],
+        },
+        {
+            "id": "changes",
+            "title": "Что нового",
+            "icon": "msg_recent",
+            "items": [{"type": "divider", "text": note} for note in _RELEASE_NOTES],
+        },
+    ], dialogs.change)
 
 
 def on_load(api):
@@ -3680,7 +3696,8 @@ def on_load(api):
     try:
         _dialogs = _DialogStyle(api, status, motion)
         _install_dialog_style(api, _handle, _dialogs)
-        _register_pages(api, _dialogs)
+        _register_settings(api, _dialogs)
+        api.register_native_ui("Диагностика кнопок", status.page, "button_status")
     except Exception as exc:
         status.issue("Dialog setup", exc)
         raise
@@ -3691,10 +3708,6 @@ def on_load(api):
         _channel_glass = _install_channel_glass(api, _clip_guard, status, motion)
     except Exception as exc:
         status.issue("Channel setup", exc)
-    try:
-        api.register_native_ui("Диагностика кнопок", status.page, "button_status")
-    except Exception as exc:
-        api.log("Button status: " + str(exc))
     try:
         _simple_header_glass = _SimpleHeaderGlass(api, _handle)
     except Exception as exc:

@@ -631,6 +631,13 @@ class _ButtonStatus:
             self.warnings[name] = str(type(exc))
             self.api.log("Liquid Core " + name + ": " + str(exc))
 
+    def page(self, context, provider):
+        view = self.api.ui_class("android.widget.TextView")(context)
+        view.setTextSize(15.0)
+        view.setTextColor(self.api.ui_theme_color("text", provider))
+        view.setText("За этот запуск расширения\n\n" + self.summary())
+        return view
+
     def summary(self):
         lines = ["Оформлено кнопок в окнах — " + str(self.counts.get("glass", 0)),
                  "С нативным стеклом — " + str(self.counts.get("face", 0)), "",
@@ -780,18 +787,22 @@ class _DialogStyle:
         self.windows = {}
         self.press = None
         self.active = True
-        self.enabled = api.get_setting(_DIALOGS_SETTING, True) is not False
+        stored = api.get_setting(_DIALOGS_SETTING, _DIALOGS_ON)
+        self.enabled = stored is not False and stored != _DIALOGS_OFF
         self.restore_native = None
 
     def change(self, key, value):
-        if key != _DIALOGS_SETTING or not self.active or self.enabled == value:
+        if key != _DIALOGS_SETTING or not self.active:
             return
-        if not value:
+        enabled = value is not False and value != _DIALOGS_OFF
+        if self.enabled == enabled:
+            return
+        if not enabled:
             # The DEX restores only dialog panels here. Other native surfaces
             # and their springs keep running, including the rest of the chat.
             self.restore_native.invoke(None)
             self.clear()
-        self.enabled = value
+        self.enabled = enabled
 
     def reconcile(self, dialog):
         if not self.enabled or not dialog.isShowing():
@@ -3689,105 +3700,51 @@ def _sync_strength(api, strength=None):
 
 
 _DIALOGS_SETTING = "glass_dialogs"
+_DIALOGS_ON = "v1"
+_DIALOGS_OFF = "v0"
 
 _RELEASE_NOTES = (
-    ("Диалоговые окна",
-     "Текст и фон кнопок двигаются вместе. Исправлено исчезновение надписи «Отмена». "
-     "Стекло в диалогах можно отключить отдельно."),
-    ("Чаты и каналы",
-     "Поиск, «Обсудить» и сообщения канала следуют за пальцем. "
-     "Кнопки ответа и пересылки используют физику Liquid Core."),
-    ("Шапки и профиль",
-     "Стекло учитывает затемнение поверх фото профиля. "
-     "В списке тем форума убран лишний круг за стрелкой «Назад»."),
-    ("Мини-приложения и QR-коды",
-     "Цвет кнопок мини-приложения подстраивается под шапку. "
-     "Вкладки экрана QR-кода получили стеклянный фон и анимацию нажатия."),
-    ("Диагностика",
-     "Добавлены счётчики касаний и запусков анимации."),
+    "Стеклянные окна можно включать и выключать в штатном разделе «Оформление».",
+    "Текст и фон кнопок диалоговых окон двигаются вместе. Исправлено исчезновение надписи «Отмена».",
+    "Кнопки поиска, обсуждений, сообщений, ответа и пересылки используют растягивание Liquid Core.",
+    "Кнопки мини-приложений подстраиваются под цвет шапки. У вкладок QR-кода стеклянный фон.",
+    "Стекло кнопок профиля учитывает затемнение фото. В списке тем форума убран лишний круг за стрелкой «Назад».",
 )
 
 
-class _SettingsPage:
-    def __init__(self, api, dialogs, status):
-        self.api = api
-        self.dialogs = dialogs
-        self.status = status
-
-    def constructor(self, name, types):
-        clazz = self.api.find_class("org.telegram.ui." + name).getClass()
-        return next(c for c in clazz.getConstructors()
-                    if tuple(str(t.getName()) for t in c.getParameterTypes()) == types)
-
-    def column(self, context):
-        view = self.api.ui_class("android.widget.LinearLayout")(context)
-        view.setOrientation(1)
-        return view
-
-    def show_details(self, context, provider, title, entries):
-        context_type = "android.content.Context"
-        provider_type = "org.telegram.ui.ActionBar.Theme$ResourcesProvider"
-        header = self.constructor("Cells.HeaderCell", (context_type, provider_type))
-        info = self.constructor("Cells.TextInfoPrivacyCell", (context_type, provider_type))
-        column = self.column(context)
-        for label, body in entries:
-            if label:
-                heading = header.newInstance(context, provider)
-                heading.setText(label)
-                column.addView(heading, -1, -2)
-            row = info.newInstance(context, provider)
-            row.setText(body)
-            column.addView(row, -1, -2)
-        scroll = self.api.ui_class("android.widget.ScrollView")(context)
-        scroll.addView(column, -1, -2)
-        sheet = self.constructor("ActionBar.BottomSheet$Builder",
-                                 (context_type, "boolean", provider_type))
-        sheet.newInstance(context, False, provider).setTitle(title).setCustomView(scroll).show()
-
-    def toggle(self, cell):
-        value = not self.dialogs.enabled
-        self.dialogs.change(_DIALOGS_SETTING, value)
-        try:
-            self.api.set_setting(_DIALOGS_SETTING, value)
-        except Exception:
-            self.dialogs.change(_DIALOGS_SETTING, not value)
-            raise
-        cell.setChecked(value)
-
-    def create(self, context, provider):
-        context_type = "android.content.Context"
-        provider_type = "org.telegram.ui.ActionBar.Theme$ResourcesProvider"
-        check = self.constructor("Cells.TextCheckCell", (context_type, provider_type))
-        link = self.constructor("Cells.TextCell", (context_type, provider_type))
-        theme = self.api.find_class("org.telegram.ui.ActionBar.Theme").getClass()
-        selector = next(m for m in theme.getMethods() if str(m.getName()) == "getSelectorDrawable"
-                        and tuple(str(t.getName()) for t in m.getParameterTypes()) == ("boolean", provider_type))
-        resources = context.getResources()
-        package = context.getPackageName()
-
-        def icon(name):
-            return (resources.getIdentifier(name, "drawable", package)
-                    or resources.getIdentifier("msg_settings", "drawable", package))
-
-        def add(view, callback):
-            view.setBackground(selector.invoke(None, True, provider))
-            self.api.ui_on_click(view, callback)
-            column.addView(view, -1, -2)
-
-        column = self.column(context)
-        toggle = check.newInstance(context, provider)
-        toggle.setTextAndCheckAndIcon("Стеклянные окна", self.dialogs.enabled, icon("msg_customize"), True)
-        add(toggle, lambda: self.toggle(toggle))
-
-        changes = link.newInstance(context, provider)
-        changes.setTextAndIcon("Что нового", icon("msg_recent"), True)
-        add(changes, lambda: self.show_details(context, provider, "Liquid Core 1.1", _RELEASE_NOTES))
-
-        diagnostics = link.newInstance(context, provider)
-        diagnostics.setTextAndIcon("Диагностика кнопок", icon("msg_log"), False)
-        add(diagnostics, lambda: self.show_details(context, provider, "Диагностика кнопок",
-                                                    (("За этот запуск", self.status.summary()),)))
-        return column
+def _register_settings(api, dialogs):
+    # Convert the booleans saved by 1.1 and 1.1.1 to the values used by the
+    # same built-in choice rows as iOS Profile V2.
+    stored = api.get_setting(_DIALOGS_SETTING, _DIALOGS_ON)
+    if isinstance(stored, bool):
+        api.set_setting(_DIALOGS_SETTING, _DIALOGS_ON if stored else _DIALOGS_OFF)
+    api.register_settings_sections([
+        {
+            "id": "appearance",
+            "title": "Оформление",
+            "icon": "msg_customize",
+            "items": [
+                {
+                    "type": "choice",
+                    "key": _DIALOGS_SETTING,
+                    "text": "Стеклянные окна",
+                    "icon": "msg_customize",
+                    "default": _DIALOGS_ON,
+                    "options": [
+                        {"value": _DIALOGS_ON, "text": "Включено"},
+                        {"value": _DIALOGS_OFF, "text": "Выключено"},
+                    ],
+                },
+                {"type": "divider", "text": "Настройка меняет оформление диалоговых окон."},
+            ],
+        },
+        {
+            "id": "changes",
+            "title": "Что нового",
+            "icon": "msg_recent",
+            "items": [{"type": "divider", "text": note} for note in _RELEASE_NOTES],
+        },
+    ], dialogs.change)
 
 
 def on_load(api):
@@ -3802,8 +3759,8 @@ def on_load(api):
     try:
         _dialogs = _DialogStyle(api, status, motion)
         _install_dialog_style(api, _handle, _dialogs)
-        settings = _SettingsPage(api, _dialogs, status)
-        api.register_native_ui("Настройки Liquid Core", settings.create, "settings")
+        _register_settings(api, _dialogs)
+        api.register_native_ui("Диагностика кнопок", status.page, "button_status")
     except Exception as exc:
         status.issue("Dialog setup", exc)
         raise
