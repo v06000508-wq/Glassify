@@ -97,18 +97,18 @@
     {
       "id": "kyant_liquid_buttons",
       "name": "Liquid Core",
-      "description": "Liquid Glass для профиля, подарков, диалогов и кнопок.",
-      "version": "1.0",
+      "description": "Liquid Glass для профиля, подарков, диалогов, чатов и мини-приложений. Оформление диалоговых окон можно отключить отдельно.",
+      "version": "1.1",
       "api": 5,
       "min_glassify": "0.6.0",
       "min_exteragram": "13.2.2",
       "detail_layout": "sections",
-      "file": "https://raw.githubusercontent.com/v06000508-wq/Glassify/main/extensions/kyant_liquid_buttons/1.0/extension.py",
-      "sha256": "4e6b436f0d9a486221b084538686aca4dc120c35d3cb18f09cc85f54167c2cfd",
-      "commit": "773e0dc493b2ce14f5a5cd6b1903b8e0556758d2",
-      "blob_sha": "ea8b78bf6802690867a031aaa0b4187bedf6b41a",
+      "file": "https://raw.githubusercontent.com/v06000508-wq/Glassify/main/extensions/kyant_liquid_buttons/1.1/extension.py",
+      "sha256": "95f1b93f930ac635c8ecfbe13edf6f10ce98a8fd07321aa8ec8b2f1ae0ef06d4",
+      "commit": "8f81feaaf8dada5f7b7e1a81cc0b0ccbc31bf45a",
+      "blob_sha": "1c95cf76941511bf8a989a98dc678ebd2e0641ba",
       "avatar": {
-        "file": "https://raw.githubusercontent.com/v06000508-wq/Glassify/main/extensions/kyant_liquid_buttons/1.0/avatar.webp",
+        "file": "https://raw.githubusercontent.com/v06000508-wq/Glassify/main/extensions/kyant_liquid_buttons/1.1/avatar.webp",
         "sha256": "0964d372a173e2664e026ddec84446bd53e6a01c6b3964ad53f3e3ddf3a417c5"
       }
     }
