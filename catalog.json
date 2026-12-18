@@ -69,6 +69,21 @@
       "blob_sha": "bc821ba02a8f9921074f4a26387fccad426e6196"
     },
     {
+      "id": "ios_message_menu",
+      "name": "iOS Message Menu",
+      "version": "1.0",
+      "api": 5,
+      "min_glassify": "0.6.0",
+      "min_exteragram": "13.2.2",
+      "description": "Меню по удержанию в стиле iOS, пружина сообщения и карточка с реакциями.",
+      "detail_layout": "sections",
+      "avatar_emoji_id": "5289599503194661657",
+      "file": "https://raw.githubusercontent.com/v06000508-wq/Glassify/main/extensions/ios_message_menu/1.0/extension.py",
+      "sha256": "98148b404f1651544bbe11ceb1b83a1e34d08fcf05647f5cf869922a964b5b18",
+      "commit": "d3118efd9ef4ffc54d0176149d453a79d8e9643a",
+      "blob_sha": "6316e713f2dc980d0ce1724b31c6e95ad43ae178"
+    },
+    {
       "id": "ios_input",
       "name": "iOS Input",
       "description": "iOS-панель ввода для exteraGram на оригинальном DEX-модуле. В 1.1 загрузка объединена в один проверяемый payload для быстрого запуска.",
