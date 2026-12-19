@@ -146,6 +146,24 @@
         "appearance": "msg_customize",
         "changes": "msg_recent"
       }
+    },
+    {
+      "id": "liquid_glass_studio",
+      "name": "iOS Glass Flow",
+      "description": "Живое стекло с преломлением в цветах темы Telegram.",
+      "version": "1.0",
+      "api": 5,
+      "min_glassify": "0.7.0",
+      "min_exteragram": "13.2.2",
+      "detail_layout": "sections",
+      "file": "https://raw.githubusercontent.com/v06000508-wq/Glassify/main/extensions/liquid_glass_studio/1.0/extension.py",
+      "sha256": "34f0384fce6c75e6c9daf057decc04b23b4141a3f4b8a5f428fd44716b1bf43a",
+      "commit": "bec2284f1aaad5af0a5d58ca1d356c4b0570f30c",
+      "blob_sha": "3ffe9ba2f016ea1d96a2f73d8b8aaadaac9455b7",
+      "avatar": {
+        "file": "https://raw.githubusercontent.com/v06000508-wq/Glassify/main/extensions/liquid_glass_studio/1.0/avatar.webp",
+        "sha256": "409464671040c7fc05384381042e49a62e7b96115ee94953539fa8c9031091e7"
+      }
     }
   ]
 }
